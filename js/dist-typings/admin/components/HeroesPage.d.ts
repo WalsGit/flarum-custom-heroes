@@ -24,7 +24,7 @@ export default class HeroesPage extends ExtensionPage {
     saving: boolean;
     oninit(vnode: Mithril.Vnode<any, this>): void;
     className(): string;
-    sections(vnode: Mithril.VnodeDOM<any, this>): import("flarum/common/utils/ItemList").default<unknown>;
+    sections(vnode: Mithril.VnodeDOM<any, this>): import("flarum/common/utils/ItemList").default<Mithril.Children>;
     content(): JSX.Element;
     /** The sections of this target, one tab each, only the open one rendered. */
     tabs(): JSX.Element;

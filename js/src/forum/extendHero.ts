@@ -19,7 +19,9 @@ const viewer = (): HeroViewer => ({
 });
 
 function customizeHero(this: Hero, vdom: Mithril.Children) {
-  customizeHeader(vdom, heroTarget(this));
+  const target = heroTarget(this);
+
+  if (target) customizeHeader(vdom, target);
 }
 
 /** Customizes a hero header (`<header class="Hero …"><div class="container">…`) for its target. */

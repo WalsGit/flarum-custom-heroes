@@ -70,9 +70,10 @@ export default class HeroesPage extends ExtensionPage {
     scopeLabel(key: string): string;
     scopeOptions(): Record<string, string>;
     load(key: string): void;
-    select(key: string): void;
+    /** The list stays on the current target until the admin confirms. */
+    select(key: string): Promise<void>;
     isDirty(): boolean;
-    reset(): void;
+    reset(): Promise<void>;
     save(config: HeroConfig): void;
 }
 export {};

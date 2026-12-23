@@ -38,10 +38,10 @@ function discussionTag(discussion: { tags?: () => (TagModel | undefined)[] | fal
 }
 
 /**
- * Tells which config scope a hero belongs to. The heroes of the other
- * extensions all belong to `other`.
+ * Tells which config scope a hero belongs to, or null for a hero that is never
+ * customized. The heroes of the other extensions all belong to `other`.
  */
-export function heroTarget(hero: Hero): HeroTarget {
+export function heroTarget(hero: Hero): HeroTarget | null {
   if (hero instanceof WelcomeHero) {
     // The default config is the home hero's.
     return { scope: 'global', scopeId: null };
@@ -56,6 +56,10 @@ export function heroTarget(hero: Hero): HeroTarget {
   // flarum/tags, flarum/messages, flarum/deck and the fof extensions are optional: their
   // heroes are recognized by their class name, so that the extension does not import them.
   const classes = hero.className().split(' ');
+
+  // Since Flarum 2.1, the messages hero is also the header of the open conversation: its menu would be cut.
+  if (classes.includes('MessagesPageHero--dialog')) return null;
+
   const scope = (Object.keys(CLASS_SCOPES) as (keyof typeof CLASS_SCOPES)[]).find((name) => classes.includes(name));
 
   // A page of fof/pages can have its own config.

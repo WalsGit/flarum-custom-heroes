@@ -226,7 +226,11 @@ export function previewHero(
     // Inert: a picture of the hero, its buttons and links are not to be focused or read out.
     <header
       inert
-      className={classList('Hero wch-PreviewHero', decoration?.className, content.color && 'wch-PreviewHero--colored')}
+      className={classList(
+        'Hero wch-PreviewHero',
+        content.color && ['wch-PreviewHero--colored', textContrastClass(content.color)],
+        decoration?.className
+      )}
       style={{ ...(content.color ? { '--hero-bg': content.color } : {}), ...decoration?.style }}
     >
       {decoration?.background}
@@ -338,8 +342,8 @@ function heroContent(
           title: tag.attribute('name') as string,
           subtitle: config.tagDescription === false ? null : (tag.attribute('description') as string) || undefined,
           color: (tag.attribute('color') as string) || undefined,
-          // Like Flarum: only when the tag has one.
-          icon: config.tagIcon === false ? undefined : (tag.attribute('icon') as string) || undefined,
+          // Like Flarum: only when the tag has one. `icon()` rather than the attribute, for the uploaded images of Flarum 2.1.
+          icon: config.tagIcon === false ? undefined : (tag as unknown as { icon(): string | null }).icon() || undefined,
         }
       : {
           title: t('tag_title'),

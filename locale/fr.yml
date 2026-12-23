@@ -23,7 +23,9 @@ walsgit-custom-heroes:
     reset_button: Tout hériter
     reset_global_button: Revenir au rendu de Flarum
     reset_confirm: "Supprimer tous les réglages de « {target} » ? Ses images seront supprimées."
+    reset_confirm_button: Supprimer les réglages
     discard_confirm: Abandonner les modifications non enregistrées ?
+    discard_confirm_button: Abandonner les modifications
     saved_message: Les réglages du hero ont été enregistrés.
     unsaved_label: Modifications non enregistrées
     tab_customized: Personnalisé à ce niveau

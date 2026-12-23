@@ -648,23 +648,26 @@ export default class HeroesPage extends ExtensionPage {
     this.own = {};
   }
 
-  select(key: string) {
-    if (this.isDirty() && !confirm(t('discard_confirm'))) {
-      m.redraw(); // puts the select back on the current target
-
+  /** The list stays on the current target until the admin confirms. */
+  async select(key: string) {
+    if (this.isDirty() && !(await app.confirm({ message: t('discard_confirm'), confirmText: t('discard_confirm_button'), danger: true }))) {
       return;
     }
 
     this.load(key);
+    m.redraw();
   }
 
   isDirty(): boolean {
     return sortedJson(this.draft) !== sortedJson(this.configs[this.key] ?? {});
   }
 
-  reset() {
-    if (confirm(t('reset_confirm', { target: this.scopeLabel(this.key) }))) {
+  async reset() {
+    const message = t('reset_confirm', { target: this.scopeLabel(this.key) });
+
+    if (await app.confirm({ message, confirmText: t('reset_confirm_button'), danger: true })) {
       this.save({});
+      m.redraw(); // the buttons are disabled while saving
     }
   }
 

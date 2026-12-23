@@ -45,7 +45,7 @@ Heroes of optional extensions only show in the admin panel when the extension is
 
 ## 📋 Requirements
 
-- Flarum 2.x
+- Flarum 2.1 or later
 - PHP 8.3 or later, with GD or Imagick and WebP support (the admin panel warns you if WebP is missing)
 - PHP's curl extension, to import images from a URL
 
